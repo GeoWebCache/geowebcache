@@ -17,3 +17,6 @@ release.rb
 
 # os specific files
 .DS_Store
+
+# maven ci friendly versions
+.flattened-pom.xml
