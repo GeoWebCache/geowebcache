@@ -20,3 +20,6 @@ release.rb
 
 # maven ci friendly versions
 .flattened-pom.xml
+
+# release.sh artifacts
+distribution

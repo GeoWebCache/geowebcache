@@ -194,3 +194,11 @@ Please squash your working commits before creating a pull request.  The commits 
 Avoid non-semantic whitespace and formatting changes as this makes your intent less clear and makes it harder to understand the change history.  If you do clean things up, please do so via a separate commit.  In particular, please avoid using automatic code formatters to reformat an entire existing file.
 
 Use javadoc comments to document APIs and additional comments to clarify obtuse code.  Do not use comments to identify yourself as that's what the Git history is for.  Do not leave commented out code blocks. Commented out examples in human readable config files however are OK.
+
+Releasing
+---------
+
+.. toctree::
+   :maxdepth: 1
+
+   release
