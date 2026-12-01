@@ -11,7 +11,8 @@
 # All configuration values have a default value; values that are commented out
 # serve to show the default value.
 
-import sys, os
+import sys, os, re
+import xml.etree.ElementTree as ET
 
 # If your extensions are in another directory, add it here. If the directory
 # is relative to the documentation root, use os.path.abspath to make it
@@ -39,15 +40,18 @@ master_doc = 'index'
 # General substitutions.
 project = u'GeoWebCache'
 manual = u'User Manual'
-copyright = u'OpenGeo, License: Creative Commons 3.0 - Attribution Share Alike'
+copyright = u'OSGeo, License: Creative Commons 3.0 - Attribution Share Alike'
 
 # The default replacements for |version| and |release|, also used in various
 # other places throughout the built documents.
 #
+# Looked up from the revision property in geowebcache/pom.xml
+pompath = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'geowebcache', 'pom.xml')
+revision = ET.parse(pompath).getroot().find('{http://maven.apache.org/POM/4.0.0}properties/{http://maven.apache.org/POM/4.0.0}revision').text
 # The short X.Y version.
-version = '2.0'
-# The full version, including alpha/beta/rc tags.
-release = '2.0.x'
+version = re.sub(r'^(\d+\.\d+).*', r'\1', revision)
+# The full version, shown as X.Y.x for snapshots.
+release = version + '.x' if revision.endswith('-SNAPSHOT') else revision
 
 # There are two options for replacing |today|: either, you set today to some
 # non-false value, then it is used:

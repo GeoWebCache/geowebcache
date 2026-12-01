@@ -29,7 +29,7 @@
     srcFile="../../geowebcache/pom.xml" >
     <filterchain>
       <tokenfilter>
-        <containsregex pattern="^\s*&lt;version&gt;(\S*)&lt;/version&gt;$" replace="\1" />
+        <containsregex pattern="^\s*&lt;revision&gt;(\S*)&lt;/revision&gt;$" replace="\1" />
       </tokenfilter>
       <filterreader classname="org.apache.tools.ant.filters.HeadFilter">
         <param name="lines" value="1"/>
@@ -95,7 +95,7 @@
 
   <target name="sphinx" if="sphinx.available">
     <local name="argLine"/>
-    <property name="argLine" value="-D release=${project.version} -q -W --keep-going -b html -d &quot;${build.directory}/user/doctrees&quot; . &quot;${build.directory}/user/html&quot;"/>
+    <property name="argLine" value="-q -W --keep-going -b html -d &quot;${build.directory}/user/doctrees&quot; . &quot;${build.directory}/user/html&quot;"/>
     <echo message="Running sphinx-build ${argLine}"/> 
     <exec executable="sphinx-build" failonerror="true" dir="${basedir}/user/source">
       <arg line="${argLine}"/>
@@ -115,7 +115,7 @@
   
   <target name="autobuild" if="autobuild.available">
     <local name="argLine"/>
-    <property name="argLine" value="-D release=${project.version} -q -W -b html -d &quot;${build.directory}/user/doctrees&quot; . &quot;${build.directory}/user/html&quot;"/>
+    <property name="argLine" value="-q -W -b html -d &quot;${build.directory}/user/doctrees&quot; . &quot;${build.directory}/user/html&quot;"/>
     <echo message="Running sphinx-autobuild ${argLine}"/> 
     <exec executable="sphinx-autobuild" failonerror="true" dir="${basedir}/user/source">
       <arg line="${argLine} --open-browser"/>

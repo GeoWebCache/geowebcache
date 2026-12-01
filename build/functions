@@ -1,0 +1,35 @@
+# common functions, run from the root of the git checkout
+
+POM=geowebcache/pom.xml
+NOTES=RELEASE_NOTES.md
+
+# sed_i <expression> <file>
+# in-place sed for both GNU (linux) and BSD (macos) sed
+function sed_i() {
+  sed -i.bak "$1" "$2"
+  rm -f "$2.bak"
+}
+
+# get_property <property>
+# prints the value of <property> in the root pom.xml
+function get_property() {
+  grep -m1 "<$1>" $POM | sed "s/ *<$1>\(.*\)<\/$1>.*/\1/"
+}
+
+# set_property <property> <value>
+# sets <property> in the root pom.xml to <value>
+function set_property() {
+  sed_i "s/\(<$1>\).*\(<\/$1>\)/\1$2\2/" $POM
+}
+
+# get_next_version <version>
+# increments the last number of <version>
+function get_next_version() {
+  echo ${1%.*}.$(( ${1##*.} + 1 ))
+}
+
+# has_release_notes <tag>
+# succeeds if RELEASE_NOTES.md has a heading for <tag>
+function has_release_notes() {
+  grep -q "^## GeoWebCache ${1//./\\.} (" $NOTES
+}
