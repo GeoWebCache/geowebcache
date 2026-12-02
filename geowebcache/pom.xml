@@ -51,8 +51,8 @@
   </distributionManagement>
 
   <properties>
-    <revision>2.0-SNAPSHOT</revision>
-    <gt.version>35-SNAPSHOT</gt.version>
+    <revision>2.0.3-SNAPSHOT</revision>
+    <gt.version>35.3-SNAPSHOT</gt.version>
     <spring.version>7.0.7</spring.version>
     <spring.security.version>7.0.5</spring.security.version>
     <xstream.version>1.4.21</xstream.version>
