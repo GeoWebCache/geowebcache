@@ -1,3 +1,21 @@
+GeoWebCache 2.0.3 (2026-12-14)
+------------------------------
+
+Maintenance release of the 2.0.x series, built against GeoTools 35.3.
+
+Improvements:
++++++++++++++
+- Upgrade to GeoTools 35.3
+- In-memory tile cache in front of blob stores, with a distributed Hazelcast implementation in the new gwc-hazelcast module (#1616)
+- Disk quota: skip the startup cache traversal for stores that do not track usage (#1615)
+- Library updates: Spring Framework 7.1.0, Spring Security 7.2.0, Hazelcast 5.7.0
+- Upgrade cloud-dependencies-bom to 1.1.1: AWS SDK 2.59.7, azure-storage-blob 12.37.2, google-cloud-storage 2.79.0 (#1626)
+
+Fixes:
+++++++
+- Fix geowebcache.xml validation problems when upgrading older configurations (#1619)
+
+
 GeoWebCache 2.0.2 (2026-10-15)
 ------------------------------
 
