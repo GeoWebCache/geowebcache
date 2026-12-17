@@ -81,7 +81,6 @@ public class HttpClientBuilder {
                 .build();
 
         clientBuilder = HttpClients.custom();
-        clientBuilder.useSystemProperties();
         clientBuilder.setDefaultRequestConfig(this.connectionConfig);
         clientBuilder.setConnectionManager(connectionManager);
     }
