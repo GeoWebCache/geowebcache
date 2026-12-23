@@ -739,6 +739,23 @@ public class WMTSServiceTest {
     }
 
     @Test
+    public void testGetCapWebMercatorQuadTopLeftCorner() throws Exception {
+        TileLayer tileLayer = mockTileLayer("mockLayer", List.of("WebMercatorQuad"), List.of());
+        when(tld.getLayerListFiltered()).thenReturn(List.of(tileLayer));
+
+        MockHttpServletResponse resp = new MockHttpServletResponse();
+        MockHttpServletRequest req = new MockHttpServletRequest();
+        WMTSGetCapabilities capabilities = new WMTSGetCapabilities(
+                tld, gridsetBroker, req, "http://localhost:8080", "/geowebcache", new NullURLMangler());
+        capabilities.writeResponse(resp, mock(RuntimeStats.class));
+
+        Document doc = XMLUnit.buildTestDocument(resp.getContentAsString());
+        String path = "//wmts:TileMatrixSet[ows:Identifier='WebMercatorQuad']/wmts:TileMatrix[1]/wmts:TopLeftCorner";
+        // EPSG:3857 axis order is (easting, northing)
+        assertEquals("-2.003750834E7 2.003750834E7", buildWMTSXPath().evaluate(path, doc));
+    }
+
+    @Test
     public void testGetCapUnboundedStyleFilter() throws Exception {
 
         service = new WMTSService(sb, tld, null, mock(RuntimeStats.class));
