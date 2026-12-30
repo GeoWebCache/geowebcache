@@ -19,6 +19,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 
 import java.util.Arrays;
+import java.util.List;
 import org.geowebcache.config.DefaultGridsets;
 import org.hamcrest.CoreMatchers;
 import org.junit.Test;
@@ -123,6 +124,29 @@ public class DefaultGridSetsTest {
         for (int level = 0; level < base.getNumLevels(); level++) {
             assertEquals(
                     base.getGrid(level).getScaleDenominator(), x2.getGrid(level).getScaleDenominator() * 2, 1e-6);
+        }
+    }
+
+    @Test
+    public void testAxisOrder() {
+        DefaultGridsets gs = new DefaultGridsets(true, true);
+        List<String> xyOrder = List.of(
+                "WebMercatorQuad",
+                "WorldMercatorWGS84Quad",
+                "UTM01WGS84Quad",
+                "UTM60WGS84Quad",
+                "UPSArcticWGS84Quad",
+                "UPSAntarcticWGS84Quad",
+                "CanadianNAD83_LCC");
+        for (String name : xyOrder) assertYCoordinateFirst(gs, name, false);
+
+        // EPSG:4326 is (lat, lon) and EPSG:3035 is (northing, easting)
+        for (String name : List.of("WorldCRS84Quad", "EuropeanETRS89_LAEAQuad")) assertYCoordinateFirst(gs, name, true);
+    }
+
+    private static void assertYCoordinateFirst(DefaultGridsets gs, String name, boolean expected) {
+        for (String id : List.of(name, name + "x2")) {
+            assertEquals(id, expected, gs.getGridSet(id).orElseThrow().isyCoordinateFirst());
         }
     }
 }
